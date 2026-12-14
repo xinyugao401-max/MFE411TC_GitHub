@@ -1,0 +1,4 @@
+{
+  "evaluation_summary_written": "outputs/results/evaluation_summary.md",
+  "metrics_file": "outputs/results/metrics.json"
+}

@@ -1,0 +1,12 @@
+{
+  "input_csv": "data/raw/REPLACE_WITH_DATASET.csv",
+  "prepared_csv": "data/processed/prepared_dataset.csv",
+  "target_column": "REPLACE_WITH_TARGET_COLUMN",
+  "task": "classification",
+  "time_column": null,
+  "drop_columns": [],
+  "test_size": 0.25,
+  "random_seed": 42,
+  "k_neighbors": 9
+}
+

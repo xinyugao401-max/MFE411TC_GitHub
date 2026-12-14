@@ -1,0 +1,20 @@
+{
+  "input_path": "data/raw/demo_manufacturing_data.csv",
+  "output_path": "data/processed/demo_prepared.csv",
+  "original_rows": 300,
+  "duplicate_rows_removed": 0,
+  "missing_target_rows_removed": 0,
+  "final_rows": 300,
+  "column_names": [
+    "timestamp",
+    "machine_id",
+    "temperature",
+    "vibration",
+    "pressure",
+    "material",
+    "shift",
+    "defect"
+  ],
+  "target_column": "defect",
+  "missing_values": {}
+}

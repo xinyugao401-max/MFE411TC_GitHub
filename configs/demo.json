@@ -1,0 +1,15 @@
+{
+  "input_csv": "data/raw/demo_manufacturing_data.csv",
+  "prepared_csv": "data/processed/demo_prepared.csv",
+  "target_column": "defect",
+  "task": "classification",
+  "time_column": "timestamp",
+  "drop_columns": [
+    "timestamp",
+    "machine_id"
+  ],
+  "test_size": 0.25,
+  "random_seed": 42,
+  "k_neighbors": 9
+}
+

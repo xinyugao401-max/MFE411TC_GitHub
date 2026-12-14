@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.5,
+    "macro_f1": 0.37499999999999994,
+    "labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        30
+      ],
+      [
+        0,
+        45
+      ]
+    ]
+  },
+  "candidate": {
+    "accuracy": 0.6266666666666667,
+    "balanced_accuracy": 0.6222222222222222,
+    "macro_f1": 0.6184593023255813,
+    "labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        18,
+        12
+      ],
+      [
+        16,
+        29
+      ]
+    ]
+  }
+}
