@@ -1,4 +1,4 @@
-"""Smoke tests for the NumPy modelling utilities."""
+"""Smoke tests for splitting, metrics, and the modelling pipeline."""
 
 from __future__ import annotations
 
@@ -14,40 +14,34 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from modeling import (  # noqa: E402
-    WeightedKNNModel,
+    build_preprocessor,
     evaluate_predictions,
+    make_model_pipeline,
     split_dataset,
 )
 
 
 class ModelingSmokeTests(unittest.TestCase):
-    """Verify the most important reproducibility and metric paths."""
+    """Verify core metric, split, and fitting behavior."""
 
-    def test_weighted_knn_classification(self) -> None:
-        """Nearest neighbours should recover two well-separated classes."""
-        x = pd.DataFrame({"feature": [0.0, 0.1, 0.2, 10.0, 10.1, 10.2]})
-        y = np.asarray(["low", "low", "low", "high", "high", "high"])
-        model = WeightedKNNModel("classification", n_neighbors=1).fit(x, y)
-        predictions = model.predict(pd.DataFrame({"feature": [0.05, 10.05]}))
-        self.assertEqual(predictions.tolist(), ["low", "high"])
-
-    def test_classification_metrics(self) -> None:
-        """Perfect predictions should receive perfect metric values."""
+    def test_regression_metrics(self) -> None:
+        """Perfect predictions should receive ideal regression metrics."""
         metrics = evaluate_predictions(
-            np.asarray(["a", "b", "b"]),
-            np.asarray(["a", "b", "b"]),
-            "classification",
+            np.asarray([10.0, 20.0, 30.0]),
+            np.asarray([10.0, 20.0, 30.0]),
+            "regression",
         )
-        self.assertAlmostEqual(metrics["accuracy"], 1.0)
-        self.assertAlmostEqual(metrics["balanced_accuracy"], 1.0)
-        self.assertAlmostEqual(metrics["macro_f1"], 1.0)
+        self.assertAlmostEqual(metrics["mape_percent"], 0.0)
+        self.assertAlmostEqual(metrics["rmse"], 0.0)
+        self.assertAlmostEqual(metrics["mae"], 0.0)
+        self.assertAlmostEqual(metrics["r2"], 1.0)
 
-    def test_chronological_split(self) -> None:
-        """The final observations belong to the test set in time order."""
+    def test_stratified_split(self) -> None:
+        """Refrigerant groups should remain represented in train and test."""
         data = pd.DataFrame(
             {
-                "timestamp": pd.date_range("2026-01-01", periods=10, freq="h"),
-                "target": np.arange(10),
+                "refrigerant": ["A"] * 10 + ["B"] * 10,
+                "target": np.arange(20, dtype=float),
             }
         )
         train, test = split_dataset(
@@ -56,11 +50,41 @@ class ModelingSmokeTests(unittest.TestCase):
             task="regression",
             test_size=0.2,
             random_seed=42,
-            time_column="timestamp",
+            strata_column="refrigerant",
         )
-        self.assertEqual(len(test), 2)
-        self.assertEqual(test["target"].tolist(), [8, 9])
-        self.assertEqual(train["target"].max(), 7)
+        self.assertEqual(set(train["refrigerant"]), {"A", "B"})
+        self.assertEqual(set(test["refrigerant"]), {"A", "B"})
+        self.assertEqual(len(test), 4)
+
+    def test_regression_pipeline_smoke(self) -> None:
+        """The configured regressors should fit a small mixed-type dataset."""
+        rng = np.random.default_rng(42)
+        row_count = 60
+        data = pd.DataFrame(
+            {
+                "refrigerant": rng.choice(["A", "B"], row_count),
+                "temperature": rng.normal(20, 3, row_count),
+                "heat_flux": rng.uniform(5, 30, row_count),
+            }
+        )
+        data["target"] = (
+            100.0
+            + 3.0 * data["temperature"]
+            + 1.5 * data["heat_flux"]
+            + np.where(data["refrigerant"] == "A", 10.0, -5.0)
+        )
+        features = ["refrigerant", "temperature", "heat_flux"]
+        preprocessor = build_preprocessor(features, ["refrigerant"])
+        pipeline = make_model_pipeline(
+            preprocessor,
+            "candidate",
+            "regression",
+            settings={"hist_max_iter": 20, "random_seed": 42},
+        )
+        pipeline.fit(data[features], data["target"])
+        predictions = pipeline.predict(data[features].head(5))
+        self.assertEqual(len(predictions), 5)
+        self.assertTrue(np.isfinite(predictions).all())
 
 
 if __name__ == "__main__":

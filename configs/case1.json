@@ -1,0 +1,35 @@
+{
+  "input_file": "data/raw/case1/boiling_data.xlsx",
+  "sheet_name": "All_Data",
+  "header_row": 1,
+  "prepared_csv": "data/processed/case1_prepared.csv",
+  "target_column": "h_W_m2K",
+  "task": "regression",
+  "feature_columns": [
+    "refrigerant",
+    "T_sat_K",
+    "P_sat_Pa",
+    "G_kg_m2s",
+    "q_kW_m2",
+    "Dh_mm",
+    "quality"
+  ],
+  "categorical_columns": [
+    "refrigerant"
+  ],
+  "drop_columns": [
+    "source_sheet",
+    "refrigerant_original",
+    "T_sat_C",
+    "P_sat_MPa"
+  ],
+  "strata_column": "refrigerant",
+  "source_sheet_column": "source_sheet",
+  "test_size": 0.2,
+  "random_seed": 42,
+  "ridge_alpha": 1.0,
+  "hist_max_iter": 300,
+  "hist_max_leaf_nodes": 31,
+  "hist_learning_rate": 0.06,
+  "importance_repeats": 5
+}

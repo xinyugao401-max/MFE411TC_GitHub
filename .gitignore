@@ -33,6 +33,11 @@ outputs/models/*
 !outputs/models/.gitkeep
 outputs/tmp/
 
+# Row-level predictions can reveal restricted experimental records
+# Keep them locally for analysis but do not publish them.
+outputs/results/predictions.csv
+outputs/results/source_group_predictions.csv
+
 # Local logs
 *.log
 

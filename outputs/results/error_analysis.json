@@ -1,0 +1,37 @@
+{
+  "ape_quantiles_percent": {
+    "p50": 6.752263753140089,
+    "p75": 13.139943155381514,
+    "p90": 23.021009419289726,
+    "p95": 32.251163627739636,
+    "p99": 92.94662795112876
+  },
+  "rows_above_50_percent_error": 83,
+  "rows_above_100_percent_error": 27,
+  "error_by_actual_band": [
+    {
+      "actual_band": "<2000",
+      "count": 95,
+      "mape_percent": 55.24785992842235,
+      "median_ape_percent": 21.24954062277547
+    },
+    {
+      "actual_band": "2000-10000",
+      "count": 1982,
+      "mape_percent": 11.849785843912112,
+      "median_ape_percent": 7.166635313389854
+    },
+    {
+      "actual_band": "10000-20000",
+      "count": 952,
+      "mape_percent": 8.376878475196845,
+      "median_ape_percent": 5.6464646562687895
+    },
+    {
+      "actual_band": ">=20000",
+      "count": 256,
+      "mape_percent": 8.09949699282231,
+      "median_ape_percent": 6.179139882141689
+    }
+  ]
+}

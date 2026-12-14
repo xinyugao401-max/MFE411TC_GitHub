@@ -1,20 +1,33 @@
 {
-  "input_path": "data/raw/demo_manufacturing_data.csv",
-  "output_path": "data/processed/demo_prepared.csv",
-  "original_rows": 300,
-  "duplicate_rows_removed": 0,
+  "input_path": "data/raw/case1/boiling_data.xlsx",
+  "output_path": "data/processed/case1_prepared.csv",
+  "original_rows": 16440,
+  "duplicate_rows_removed": 18,
   "missing_target_rows_removed": 0,
-  "final_rows": 300,
+  "final_rows": 16422,
   "column_names": [
-    "timestamp",
-    "machine_id",
-    "temperature",
-    "vibration",
-    "pressure",
-    "material",
-    "shift",
-    "defect"
+    "source_sheet",
+    "refrigerant",
+    "refrigerant_original",
+    "t_sat_k",
+    "t_sat_c",
+    "p_sat_pa",
+    "p_sat_mpa",
+    "g_kg_m2s",
+    "q_kw_m2",
+    "dh_mm",
+    "quality",
+    "h_w_m2k"
   ],
-  "target_column": "defect",
+  "target_column": "h_w_m2k",
+  "configured_features": [
+    "refrigerant",
+    "t_sat_k",
+    "p_sat_pa",
+    "g_kg_m2s",
+    "q_kw_m2",
+    "dh_mm",
+    "quality"
+  ],
   "missing_values": {}
 }

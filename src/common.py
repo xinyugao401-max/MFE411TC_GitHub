@@ -19,13 +19,20 @@ def load_config(config_path: str | Path) -> dict[str, Any]:
         raise FileNotFoundError(f"Configuration file not found: {path}")
     with path.open("r", encoding="utf-8") as stream:
         config = json.load(stream)
-    required = {"input_csv", "prepared_csv", "target_column", "task"}
+    required = {"prepared_csv", "target_column", "task"}
     missing = required.difference(config)
     if missing:
         raise ValueError(f"Missing configuration fields: {sorted(missing)}")
+    if "input_file" not in config and "input_csv" not in config:
+        raise ValueError("Configuration must define 'input_file' or 'input_csv'.")
     if config["task"] not in {"classification", "regression"}:
         raise ValueError("'task' must be either 'classification' or 'regression'.")
     return config
+
+
+def input_file_from_config(config: dict[str, Any]) -> str:
+    """Return the configured input path while supporting the original key."""
+    return str(config.get("input_file", config.get("input_csv")))
 
 
 def resolve_path(value: str | Path) -> Path:

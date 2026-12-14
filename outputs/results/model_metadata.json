@@ -1,56 +1,34 @@
 {
-  "config_path": "configs/demo.json",
-  "task": "classification",
-  "target_column": "defect",
-  "train_rows": 225,
-  "test_rows": 75,
+  "config_path": "configs/case1.json",
+  "input_file": "data/raw/case1/boiling_data.xlsx",
+  "task": "regression",
+  "target_column": "h_w_m2k",
+  "feature_columns": [
+    "refrigerant",
+    "t_sat_k",
+    "p_sat_pa",
+    "g_kg_m2s",
+    "q_kw_m2",
+    "dh_mm",
+    "quality"
+  ],
+  "categorical_columns": [
+    "refrigerant"
+  ],
+  "dropped_columns": [
+    "source_sheet",
+    "refrigerant_original",
+    "t_sat_c",
+    "p_sat_mpa"
+  ],
+  "train_rows": 13137,
+  "test_rows": 3285,
+  "test_size": 0.2,
   "random_seed": 42,
-  "time_column": "timestamp",
-  "test_size": 0.25,
-  "k_neighbors": 9,
-  "preprocessing": {
-    "feature_columns": [
-      "temperature",
-      "vibration",
-      "pressure",
-      "material",
-      "shift"
-    ],
-    "numeric_columns": [
-      "temperature",
-      "vibration",
-      "pressure"
-    ],
-    "categorical_columns": [
-      "material",
-      "shift"
-    ],
-    "numeric_medians": {
-      "temperature": 71.601,
-      "vibration": 3.292,
-      "pressure": 119.795
-    },
-    "numeric_means": {
-      "temperature": 71.68194666666666,
-      "vibration": 3.233497777777778,
-      "pressure": 119.05344000000001
-    },
-    "numeric_stds": {
-      "temperature": 7.000129561772411,
-      "vibration": 1.0212860655922216,
-      "pressure": 15.052305844980843
-    },
-    "encoded_feature_columns": [
-      "temperature",
-      "vibration",
-      "pressure",
-      "material_A",
-      "material_B",
-      "material_C",
-      "shift_day",
-      "shift_night"
-    ]
-  },
-  "model_family": "distance-weighted k-nearest neighbours",
-  "baseline": "majority class"
+  "time_column": null,
+  "strata_column": "refrigerant",
+  "source_sheet_column": "source_sheet",
+  "baseline_model": "Ridge regression",
+  "candidate_model": "histogram gradient-boosting regressor",
+  "primary_metric": "MAPE"
 }

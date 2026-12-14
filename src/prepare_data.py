@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from common import load_config, resolve_path, write_json
+from common import input_file_from_config, load_config, resolve_path, write_json
 
 
 def normalize_column_name(column: str) -> str:
@@ -20,12 +20,24 @@ def normalize_column_name(column: str) -> str:
 def prepare_dataset(config_path: str) -> Path:
     """Apply defensible baseline cleaning and save a prepared CSV file."""
     config = load_config(config_path)
-    input_path = resolve_path(config["input_csv"])
+    configured_input = input_file_from_config(config)
+    input_path = resolve_path(configured_input)
     output_path = resolve_path(config["prepared_csv"])
     if not input_path.exists():
         raise FileNotFoundError(f"Input dataset not found: {input_path}")
 
-    data = pd.read_csv(input_path)
+    suffix = input_path.suffix.lower()
+    if suffix in {".xlsx", ".xls"}:
+        data = pd.read_excel(
+            input_path,
+            sheet_name=config.get("sheet_name", 0),
+            header=int(config.get("header_row", 0)),
+        )
+    elif suffix == ".csv":
+        data = pd.read_csv(input_path)
+    else:
+        raise ValueError(f"Unsupported input file format: {suffix}")
+
     original_rows = len(data)
     data.columns = [normalize_column_name(str(column)) for column in data.columns]
     target = normalize_column_name(config["target_column"])
@@ -34,6 +46,14 @@ def prepare_dataset(config_path: str) -> Path:
             f"Target column '{target}' is missing after normalization. "
             f"Available columns: {data.columns.tolist()}"
         )
+
+    configured_features = [
+        normalize_column_name(column)
+        for column in config.get("feature_columns", [])
+    ]
+    missing_features = set(configured_features).difference(data.columns)
+    if missing_features:
+        raise ValueError(f"Configured feature columns are missing: {sorted(missing_features)}")
 
     duplicate_count = int(data.duplicated().sum())
     data = data.drop_duplicates().copy()
@@ -44,7 +64,7 @@ def prepare_dataset(config_path: str) -> Path:
     data.to_csv(output_path, index=False)
 
     summary = {
-        "input_path": config["input_csv"],
+        "input_path": configured_input,
         "output_path": config["prepared_csv"],
         "original_rows": original_rows,
         "duplicate_rows_removed": duplicate_count,
@@ -52,6 +72,7 @@ def prepare_dataset(config_path: str) -> Path:
         "final_rows": len(data),
         "column_names": data.columns.tolist(),
         "target_column": target,
+        "configured_features": configured_features,
         "missing_values": {
             column: int(value)
             for column, value in data.isna().sum().items()

@@ -1,0 +1,37 @@
+[
+  {
+    "feature": "q_kw_m2",
+    "importance_mean": 2240.6246445720526,
+    "importance_std": 20.449406385726512
+  },
+  {
+    "feature": "p_sat_pa",
+    "importance_mean": 2124.134698430044,
+    "importance_std": 32.42263620415197
+  },
+  {
+    "feature": "quality",
+    "importance_mean": 1710.4649344046156,
+    "importance_std": 28.00360785978353
+  },
+  {
+    "feature": "g_kg_m2s",
+    "importance_mean": 1633.8089794218981,
+    "importance_std": 28.021791686134573
+  },
+  {
+    "feature": "dh_mm",
+    "importance_mean": 813.9674593532628,
+    "importance_std": 13.602899053175483
+  },
+  {
+    "feature": "t_sat_k",
+    "importance_mean": 473.0100694578338,
+    "importance_std": 1.8298867061904718
+  },
+  {
+    "feature": "refrigerant",
+    "importance_mean": 404.4739121079457,
+    "importance_std": 8.743055463978154
+  }
+]
